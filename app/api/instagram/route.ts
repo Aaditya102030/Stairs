@@ -1,11 +1,12 @@
 
 import { NextResponse } from "next/server";
 import { XMLParser } from "fast-xml-parser";
+import { proxiedMediaUrl, isExpiredMediaUrl } from "@/lib/instagram-media";
 
 export const revalidate = 900;
 
 const RSS_URL =
-  "https://rss.app/feeds/8lCgaKOzhY6ZwFC7.xml";
+  "https://rss.app/feeds/KjEXY7hBw7DhjhV1.xml";
 
 const parser = new XMLParser({
   ignoreAttributes: false,
@@ -51,18 +52,35 @@ export async function GET() {
         );
 
         const image = mediaItems.find(
-          (entry: any) => entry["@_medium"] === "image"
+          (entry: any) =>
+            entry["@_medium"] === "image" ||
+            entry["@_type"]?.includes("image")
         );
 
-        if (!video?.["@_url"]) return null;
+        const thumbnailUrl =
+          image?.["@_url"] ||
+          item["media:thumbnail"]?.["@_url"] ||
+          item.enclosure?.["@_url"] ||
+          null;
+
+        const rawVideo = video?.["@_url"] || null;
+
+        // Instagram links expire; drop expired ones so we never render dead cards
+        const videoUrl =
+          rawVideo && !isExpiredMediaUrl(rawVideo) ? rawVideo : null;
+        const liveThumbnail =
+          thumbnailUrl && !isExpiredMediaUrl(thumbnailUrl) ? thumbnailUrl : null;
+
+        // Keep image-only items too, so the card can link out to Instagram
+        if (!videoUrl && !liveThumbnail) return null;
 
         return {
-          id: item.guid?.["#text"] || item.link,
+          id: item.guid?.["#text"] || item.guid || item.link,
           title: item.title || "Stairs Instagram Reel",
           link: item.link,
           pubDate: item.pubDate || "",
-          videoUrl: video["@_url"],
-          thumbnailUrl: image?.["@_url"] || null,
+          videoUrl: proxiedMediaUrl(videoUrl),
+          thumbnailUrl: proxiedMediaUrl(liveThumbnail),
         };
       })
       .filter(Boolean)

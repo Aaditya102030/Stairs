@@ -1560,7 +1560,7 @@ type InstagramReel = {
   title: string;
   link: string;
   pubDate: string;
-  videoUrl: string;
+  videoUrl: string | null;
   thumbnailUrl: string | null;
 };
 
@@ -1670,6 +1670,22 @@ function InstagramReels() {
           ) : reels.length > 0 ? (
             reels.map((reel) => (
               <div className="insta-frame" key={reel.id}>
+                {!reel.videoUrl ? (
+                  <a
+                    href={reel.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={reel.title}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "100%",
+                      backgroundImage: reel.thumbnailUrl ? `url('${reel.thumbnailUrl}')` : undefined,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                    }}
+                  />
+                ) : (
                 <video
                   src={reel.videoUrl}
                   poster={reel.thumbnailUrl || undefined}
@@ -1686,26 +1702,36 @@ function InstagramReels() {
                   }}
                 />
 
+                )}
+
                 <a
                   href={reel.link}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="insta-video-fallback"
-                  style={{ display: "none" }}
+                  style={{
+                    display: "none",
+                    backgroundImage: reel.thumbnailUrl ? `url('${reel.thumbnailUrl}')` : undefined,
+                    backgroundSize: "cover",
+                    backgroundPosition: "center",
+                    textShadow: "0 2px 10px rgba(0,0,0,0.8)",
+                    fontWeight: 700,
+                  }}
                 >
                   View on Instagram
                 </a>
               </div>
             ))
           ) : (
-            <div className="insta-frame profile">
+            <div className="insta-frame profile" style={{ display: "flex", alignItems: "center", justifyContent: "center", textAlign: "center" }}>
               <a
                 href="https://www.instagram.com/stairs.physio/"
                 target="_blank"
                 rel="noopener noreferrer"
-                style={{ color: "#111", padding: 30 }}
+                style={{ color: "#111", padding: 30, fontWeight: 700, letterSpacing: 1 }}
               >
-                Visit Stairs on Instagram
+                <i className="fab fa-instagram" style={{ display: "block", fontSize: "2.4rem", color: "var(--red)", marginBottom: 12 }} />
+                Visit @stairs.physio on Instagram
               </a>
             </div>
           )}
