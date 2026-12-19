@@ -628,16 +628,16 @@ function Packages() {
           </div>
           <div className="f2r-table-wrap">
             <table className="f2r-table">
-              <thead><tr><th>All inclusive for Fit2Run members</th><th>3 months</th><th>6 months</th></tr></thead>
+              <thead><tr><th>All inclusive for Fit2Run members</th></tr></thead>
               <tbody>
                 {allInclusive.map((r) => (
                   <tr key={r.item}>
                     <td>{r.item}<small>{r.note}</small></td>
-                    <td className="price">{inr(price(r.id, 3))}</td>
-                    <td className="price">{inr(price(r.id, 6))}</td>
+                    
+                    
                   </tr>
                 ))}
-                <tr className="total"><td>Total</td><td className="price">{inr(price("allinc-total", 3))}</td><td className="price">{inr(price("allinc-total", 6))}</td></tr>
+                
                 
               </tbody>
             </table>
@@ -681,16 +681,16 @@ function Packages() {
           <h2 className="f2r-h2" style={{ fontSize: "clamp(1.8rem,3vw,2.6rem)", marginBottom: 18 }}>Hybrid training <em>package</em></h2>
           <div className="f2r-table-wrap">
             <table className="f2r-table">
-              <thead><tr><th>Component</th><th>1 month</th></tr></thead>
+              <thead><tr><th>Component</th></tr></thead>
               <tbody>
                 {hybridRows.map((r) => (
                   <tr key={r.item}>
                     <td>{r.item}{r.note ? <small>{r.note}</small> : null}</td>
-                    <td className="price">{r.was ? <del>{r.was}</del> : null}{inr(price(r.id, 1))}</td>
+                    
                     
                   </tr>
                 ))}
-                <tr className="total"><td>Total package</td><td className="price">{inr(price("hybrid-total", 1))}</td></tr>
+                
               </tbody>
             </table>
           </div>
