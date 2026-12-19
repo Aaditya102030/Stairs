@@ -18,7 +18,7 @@ export type Service = {
 
 export const SERVICES: Service[] = [
   /* Running plan only */
-  { id: "running", name: "Running Plan", group: "Running Plan", prices: { 3: 4200, 6: 8400, 12: 16800 } },
+  { id: "running", name: "Running Plan", group: "Running Plan", prices: { 3: 4200, 6: 8600, 12: 16800 } },
 
   /* All-inclusive program (3 and 6 months) */
   { id: "allinc-running", name: "Running Plan", group: "All-Inclusive Program", prices: { 3: 4200, 6: 8400 } },

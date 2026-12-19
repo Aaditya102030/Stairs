@@ -375,9 +375,9 @@ const serviceDetails: Record<string, ServiceData> = {
     ],
   },
   "postural-ergonomic-correction": {
-    title: "Postural & Ergonomic Correction",
+    title: "Posture, Ergonomics and Strength",
     subtitle: "Reduce Workplace Injuries & Discomfort",
-    description: "Long hours at a desk, on a screen or on your feet can quietly strain the body. Our postural and ergonomic correction programs help reduce workplace injuries and everyday discomfort.",
+    description: "Long hours at a desk, on a screen or on your feet can quietly strain the body. Our posture, ergonomics and strength programs help reduce workplace injuries and everyday discomfort.",
     icon: "fas fa-chair",
     heroImage: "/images-optimized/DSC01971.webp",
     sections: [
@@ -609,7 +609,7 @@ const allServices = [
   { slug: "advanced-physiotherapy", icon: "fas fa-notes-medical", title: "Physiotherapy", desc: "Pain relief, rehab, post-surgery recovery" },
   { slug: "sports-rehab-injury-prevention", icon: "fas fa-shield-alt", title: "Sports Rehab & Injury Prevention", desc: "Get back to peak performance safely" },
   { slug: "strength-conditioning", icon: "fas fa-dumbbell", title: "Strength & Conditioning", desc: "Custom fitness programs for endurance and strength" },
-  { slug: "postural-ergonomic-correction", icon: "fas fa-chair", title: "Postural & Ergonomic Correction", desc: "Reduce workplace injuries and discomfort" },
+  { slug: "postural-ergonomic-correction", icon: "fas fa-chair", title: "Posture, Ergonomics and Strength", desc: "Reduce workplace injuries and discomfort" },
   { slug: "manual-therapy-dry-needling", icon: "fas fa-hands", title: "Manual Therapy & Dry Needling", desc: "Hands-on techniques for faster healing" },
   { slug: "myofascial-release", icon: "fas fa-hand-holding-heart", title: "Myofascial Release Therapy (MFR)", desc: "Relieving muscle tightness and improving mobility" },
   { slug: "prehab-wellness-programs", icon: "fas fa-heart", title: "Prehab & Wellness Programs", desc: "Prevent injuries before they happen" },

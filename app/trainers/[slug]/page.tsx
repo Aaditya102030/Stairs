@@ -185,8 +185,8 @@ const locationTeams: Record<string, { name: string; location: string; descriptio
     location: "Bangalore",
     description: "The Founders envisioned a centre built on trust, care, and excellence in physiotherapy. Through their dedication, leadership, and passion for improving lives, they have created a place focused on healing, recovery, and patient well-being.",
     members: [
-      { name: "Somya Rout", role: "Co-Founder & Head Physio Coach", experience: "12+ Yrs", specialty: "Musculoskeletal Rehab" },
-      { name: "Harinag S P", role: "Co-Founder & S&C Lead Coach", experience: "10+ Yrs", specialty: "Strength & Conditioning" },
+      { name: "Somya Rout", role: "Founder & CEO", experience: "12+ Yrs" },
+      { name: "Harinag S P", role: "Founder & COO", experience: "10+ Yrs" },
     ],
   },
 };
@@ -522,7 +522,7 @@ function OtherTrainers({ currentSlug }: { currentSlug: string }) {
 }
 
 /* ─── MemberList: compact list with click-to-expand ─── */
-function MemberList({ members }: { members: { name: string; role: string; experience?: string; specialty?: string }[] }) {
+function MemberList({ members, roleOnRight = false }: { members: { name: string; role: string; experience?: string; specialty?: string }[]; roleOnRight?: boolean }) {
   const [openIdx, setOpenIdx] = useState<number | null>(null);
 
   const bios: Record<string, string> = {
@@ -680,8 +680,9 @@ function MemberList({ members }: { members: { name: string; role: string; experi
             <div className="tm-thumb" style={photos[m.name] ? { overflow: "hidden", padding: 0 } : undefined}>{avatarImg(m.name)}</div>
             <div className="tm-info">
               <div className="tm-name">{m.name}</div>
-              <div className="tm-role">{m.role}</div>
+              {!roleOnRight && <div className="tm-role">{m.role}</div>}
             </div>
+            {roleOnRight && <span style={{ fontSize: ".78rem", fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", color: "#e8372c", background: "#fef0ef", padding: "5px 14px", borderRadius: 20, flexShrink: 0 }}>{m.role}</span>}
             {m.specialty && <span style={{ fontSize: ".72rem", fontWeight: 700, letterSpacing: "1px", textTransform: "uppercase", color: "#e8372c", background: "#fef0ef", padding: "3px 10px", borderRadius: 20, flexShrink: 0 }}>{m.specialty}</span>}
             <div className="tm-play">
               <i className={`fas fa-${openIdx === i ? "chevron-up" : "play"}`} style={{ marginLeft: openIdx === i ? 0 : 2 }} />
@@ -764,7 +765,7 @@ function TeamView({ teamSlug }: { teamSlug: string }) {
           <p className="reveal" style={{ color: "#666", fontSize: "1rem", lineHeight: 1.9, maxWidth: 700, margin: "0 auto 60px" }}>{team.description}</p>
 
           {/* Members List — compact, click to expand */}
-          <MemberList members={team.members} />
+          <MemberList members={team.members} roleOnRight={teamSlug === "founders"} />
 
           {/* Back button */}
           <div className="reveal" style={{ marginTop: 56 }}>

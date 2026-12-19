@@ -6,6 +6,7 @@ import Navbar from "@/components/SiteNav";
 
 /* Prices live in lib/fit2run-plans.ts - edit them there. */
 import { inr, price, payHref } from "@/lib/fit2run-plans";
+import { payuLink } from "@/lib/payu-links";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap');
@@ -612,7 +613,7 @@ function Packages() {
               <thead><tr><th>Plan duration</th><th>Charges</th><th className="pay-col">Pay</th></tr></thead>
               <tbody>
                 {runningPlans.map((r) => (
-                  <tr key={r.term}><td>{r.duration}</td><td className="price">{inr(price("running", r.term))}</td><td className="pay-col"><a href={payHref("running", r.term)} className="f2r-pay">Pay now</a></td></tr>
+                  <tr key={r.term}><td>{r.duration}</td><td className="price">{inr(price("running", r.term))}</td><td className="pay-col">{payuLink("running", r.term) ? <a href={payHref("running", r.term)} className="f2r-pay">Pay now</a> : <a href="tel:+919738477255" className="f2r-pay">Call to book</a>}</td></tr>
                 ))}
               </tbody>
             </table>
@@ -637,7 +638,7 @@ function Packages() {
                   </tr>
                 ))}
                 <tr className="total"><td>Total</td><td className="price">{inr(price("allinc-total", 3))}</td><td className="price">{inr(price("allinc-total", 6))}</td></tr>
-                <tr className="pay-row"><td /><td className="price"><a href={payHref("allinc-total", 3)} className="f2r-pay">Pay now</a></td><td className="price"><a href={payHref("allinc-total", 6)} className="f2r-pay">Pay now</a></td></tr>
+                
               </tbody>
             </table>
           </div>
@@ -680,16 +681,16 @@ function Packages() {
           <h2 className="f2r-h2" style={{ fontSize: "clamp(1.8rem,3vw,2.6rem)", marginBottom: 18 }}>Hybrid training <em>package</em></h2>
           <div className="f2r-table-wrap">
             <table className="f2r-table">
-              <thead><tr><th>Component</th><th>1 month</th><th className="pay-col">Pay</th></tr></thead>
+              <thead><tr><th>Component</th><th>1 month</th></tr></thead>
               <tbody>
                 {hybridRows.map((r) => (
                   <tr key={r.item}>
                     <td>{r.item}{r.note ? <small>{r.note}</small> : null}</td>
                     <td className="price">{r.was ? <del>{r.was}</del> : null}{inr(price(r.id, 1))}</td>
-                    <td className="pay-col" />
+                    
                   </tr>
                 ))}
-                <tr className="total"><td>Total package</td><td className="price">{inr(price("hybrid-total", 1))}</td><td className="pay-col"><a href={payHref("hybrid-total")} className="f2r-pay">Pay now</a></td></tr>
+                <tr className="total"><td>Total package</td><td className="price">{inr(price("hybrid-total", 1))}</td></tr>
               </tbody>
             </table>
           </div>

@@ -135,6 +135,10 @@ const globalStyles = `
     color:#fff;line-height:1;margin-bottom:16px;
   }
   .admin-hero-left p{color:rgba(255,255,255,.6);font-size:1rem;line-height:1.75;margin-bottom:28px;max-width:440px;}
+  .founder-roles{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px;}
+  .founder-role{display:flex;flex-direction:column;gap:4px;padding:12px 20px;border-radius:14px;background:rgba(232,55,44,.08);border:1px solid rgba(232,55,44,.3);min-width:170px;}
+  .founder-role strong{font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px;color:#fff;text-transform:uppercase;line-height:1;}
+  .founder-role span{font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--red);}
   .admin-stats{display:flex;gap:32px;margin-bottom:28px;}
   .admin-stat{text-align:left;}
   .admin-stat .num{font-family:var(--font-display);font-size:2.4rem;color:var(--red);letter-spacing:1px;}
@@ -496,6 +500,10 @@ function TrainersFull() {
             </span>
             <h3>{founder.name}</h3>
             <p>{founder.bio}</p>
+            <div className="founder-roles">
+              <div className="founder-role"><strong>Somya</strong><span>Founder &amp; CEO</span></div>
+              <div className="founder-role"><strong>Hari</strong><span>Founder &amp; COO</span></div>
+            </div>
             <div className="admin-stats">
               <div className="admin-stat"><div className="num">8+</div><div className="lbl">Years</div></div>
               <div className="admin-stat"><div className="num">100%</div><div className="lbl">Passion</div></div>

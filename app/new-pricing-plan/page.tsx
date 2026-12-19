@@ -3,8 +3,8 @@
 import { useState, useEffect } from "react";
 import BranchesFooter from "@/components/BranchesFooter";
 import Navbar from "@/components/SiteNav";
-import { payUrl } from "@/lib/pricing-plans"; /* general checkout: services, packages, nutrition */
 import { inr, price, payHref as fit2runHref } from "@/lib/fit2run-plans"; /* Fit2Run has its own checkout */
+import { payuLink } from "@/lib/payu-links";
 
 const globalStyles = `
   @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap');
@@ -209,7 +209,7 @@ function ServiceTable({ rows }: { rows: ServiceRow[] }) {
   return (
     <div className="pt-wrap reveal">
       <table className="pt two">
-        <thead><tr><th>Services</th><th>Fee</th><th>Pay</th></tr></thead>
+        <thead><tr><th>Services</th><th>Fee</th></tr></thead>
         <tbody>
           {rows.map((r) => (
             <tr key={r.name + (r.tag ?? "")}>
@@ -217,9 +217,6 @@ function ServiceTable({ rows }: { rows: ServiceRow[] }) {
               <td>
                 <span className={`pt-fee${r.text ? " text" : ""}`}>{r.fee}</span>
                 {r.note && <small className="pt-note">({r.note})</small>}
-              </td>
-              <td className="pay-cell">
-                {r.pay ? <a href={payUrl(r.pay)} className="pay-btn">Pay now</a> : null}
               </td>
             </tr>
           ))}
@@ -229,15 +226,13 @@ function ServiceTable({ rows }: { rows: ServiceRow[] }) {
   );
 }
 
-const PKG_KEY: Record<string, string> = { "1 Session": "1s", "1 Month": "1m", "3 Months": "3m", "6 Months": "6m" };
-
-function PackageTable({ rows, prefix }: { rows: PackageRow[]; prefix: string }) {
+function PackageTable({ rows }: { rows: PackageRow[] }) {
   return (
     <div className="pt-wrap reveal">
       <table className="pt pkg caps">
         <thead>
           <tr>
-            <th>Packages</th><th>Actual</th><th>Discount</th><th>After Discount</th><th>Validity (Days)</th><th>Per Session After Disc</th><th>Pay</th>
+            <th>Packages</th><th>Actual</th><th>Discount</th><th>After Discount</th><th>Validity (Days)</th><th>Per Session After Disc</th>
           </tr>
         </thead>
         <tbody>
@@ -249,7 +244,6 @@ function PackageTable({ rows, prefix }: { rows: PackageRow[]; prefix: string }) 
               <td><span className="pt-fee">{r.after}</span></td>
               <td><span className="pt-fee">{r.validity}</span></td>
               <td><span className="pt-fee">{r.perSession}</span></td>
-              <td className="pay-cell"><a href={payUrl(`${prefix}-${PKG_KEY[r.pkg]}`)} className="pay-btn">Pay now</a></td>
             </tr>
           ))}
         </tbody>
@@ -318,7 +312,7 @@ export default function NewPricingPage() {
       <section id="junior" className="pr-section">
         <SectionHead first="Package" second="Charges for Junior Physio / S&C" sub="(As per current rates)" />
         <div className="pr-body">
-          <PackageTable rows={juniorPackages} prefix="jr" />
+          <PackageTable rows={juniorPackages} />
         </div>
       </section>
 
@@ -326,7 +320,7 @@ export default function NewPricingPage() {
       <section id="senior" className="pr-section">
         <SectionHead first="Package" second="Charges for Senior Physio / S&C" sub="(As per current rates)" />
         <div className="pr-body">
-          <PackageTable rows={seniorPackages} prefix="sr" />
+          <PackageTable rows={seniorPackages} />
         </div>
       </section>
 
@@ -341,13 +335,12 @@ export default function NewPricingPage() {
         <div className="pr-body narrow">
           <div className="pt-wrap reveal">
             <table className="pt two">
-              <thead><tr><th>Nutrition Plan</th><th>Charges</th><th>Pay</th></tr></thead>
+              <thead><tr><th>Nutrition Plan</th><th>Charges</th></tr></thead>
               <tbody>
-                {nutritionPlans.map((n, i) => (
+                {nutritionPlans.map((n) => (
                   <tr key={n.plan}>
                     <td>{n.plan}</td>
                     <td><span className="pt-fee">{n.price}</span></td>
-                    <td className="pay-cell"><a href={payUrl(["nut-1m", "nut-3m", "nut-6m"][i])} className="pay-btn">Pay now</a></td>
                   </tr>
                 ))}
               </tbody>
@@ -374,7 +367,7 @@ export default function NewPricingPage() {
                   <tr key={f.period}>
                     <td>PRICE<br /><span style={{ fontSize: ".85em" }}>({f.period})</span></td>
                     <td><span className="pt-fee">{f.price}</span></td>
-                    <td className="pay-cell"><a href={fit2runHref("running", f.term)} className="pay-btn">Pay now</a></td>
+                    <td className="pay-cell">{payuLink("running", f.term) ? <a href={fit2runHref("running", f.term)} className="pay-btn">Pay now</a> : <a href="tel:+919738477255" className="pay-btn">Call to book</a>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -398,7 +391,6 @@ export default function NewPricingPage() {
                   <th style={{ textTransform: "uppercase" }}>All inclusive for Fit2Run members</th>
                   <th>PRICE (3 months)</th>
                   <th>PRICE (6 months)</th>
-                  <th>Pay</th>
                 </tr>
               </thead>
               <tbody>
@@ -407,14 +399,12 @@ export default function NewPricingPage() {
                     <td>{r.name}<span className="pt-small">{r.note}</span></td>
                     <td><span className="pt-fee">{inr(price(r.id, 3))}</span></td>
                     <td><span className="pt-fee">{inr(price(r.id, 6))}</span></td>
-                    <td className="pay-cell"><a href={fit2runHref(r.id)} className="pay-btn">Pay now</a></td>
                   </tr>
                 ))}
                 <tr className="total">
                   <td>Total</td>
                   <td><span className="pt-fee">{inr(price("allinc-total", 3))}</span></td>
                   <td><span className="pt-fee">{inr(price("allinc-total", 6))}</span></td>
-                  <td className="pay-cell"><a href={fit2runHref("allinc-total")} className="pay-btn">Pay now</a></td>
                 </tr>
               </tbody>
             </table>
